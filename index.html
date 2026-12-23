@@ -48,14 +48,14 @@ let gh=data.gh?link('GitHub','https://github.com/'+encodeURIComponent(data.gh)):
 switch(i){
 case 11:album(3);break;
 case 12:page.innerHTML='<div class=tag>MY MUSIC</div><h2>我的耳機裡有誰？</h2><p>聊到喜歡的樂團，我會先介紹這三團。你有沒有發現，其中一團的名字和球有關？</p>'+['落日飛車','美秀集團','康士坦的變化球'].map(b=>'<div class=band><b>'+b+'</b>'+link('YouTube','https://www.youtube.com/results?search_query='+encodeURIComponent(b))+link('Spotify','https://open.spotify.com/search/'+encodeURIComponent(b))+'</div>').join('')+'<small>選擇平台，搜尋樂團的音樂。</small><p><button class="btn pink" onclick="show(7)">推薦一首歌給我</button></p>';break;
-case 10:page.innerHTML=`<div class=welcome><div><div class=tag>SKYOS / PROFILE</div><h1>${esc(data.name)}<span style="color:#e49616">.</span></h1><div class=who>許睿觀　<span>Hsu JuiKuan</span></div><p>${esc(data.bio)}</p><p class=lead>嗨，我是睿觀。想知道我在球場上穿幾號、耳機裡放哪幾團，或是為什麼這裡叫 Beyond the Sky？</p><div class=row>${btn('認識我','show(0)','pink')+btn('生活相簿','show(11)')+btn('我的音樂','show(12)')}</div></div><button class=portrait onclick="album(2)" aria-label="查看排球個人照"><img src="${photos[2]}" alt="許睿觀手持排球">VOLLEYBALL / 09</button></div>`;break;
-case 0:page.innerHTML=`<section class=story><button onclick="album(3)" aria-label="看我的日常照"><img src="${photos[3]}" alt="穿著白色球衣的睿觀"></button><div><h2>嗨，我是許睿觀</h2><small>Hsu JuiKuan · 2006 年生 · 台北市 · 187 cm</small><p>從中正國防幹部預備學校，到現在的空軍軍官學校，我在航空管理學系念書，也是排球校隊的一員。飛行是我想往前走的方向，排球則是我最喜歡的運動。</p></div></section><div class=tag>想先認識哪一面的我？</div>
-${[[0,'球場上的我','穿上黑金隊服，和隊友站在一起。','show(2)'],[2,'我和飛行的距離','從求學經歷聊到現在想做到的事。','show(5)'],[5,'換下球衣之後','聽團、看照片，聊聊球場外的日常。','talk(2)']].map(([p,a,b,c])=>`<button class=chapter onclick="${c}"><img alt="" src="${photos[p]}"><span><b>${a}</b><small>${b}</small></span>＋</button>`).join('')}<div class=row>${btn('我的求學路','show(1)')+btn('聊聊我','show(6)','pink')+cat}</div>`;break;
+case 10:page.innerHTML=`<div class=welcome><div><div class=tag>SKYOS / PROFILE</div><h1>${esc(data.name)}<span style="color:#e49616">.</span></h1><div class=who>許睿觀　<span>Hsu JuiKuan</span></div><p>${esc(data.bio)}</p><p class=lead>嗨，我是睿觀。身高 187 公分，在球場上打攔中。朋友說我有時 E、有時 I，但一放假，我就喜歡出門玩。</p><div class=row>${btn('認識我','show(0)','pink')+btn('生活相簿','show(11)')+btn('我的音樂','show(12)')}</div></div><button class=portrait onclick="album(2)" aria-label="查看排球個人照"><img src="${photos[2]}" alt="許睿觀手持排球">VOLLEYBALL / 09</button></div>`;break;
+case 0:page.innerHTML=`<section class=story><button onclick="album(3)" aria-label="看我的日常照"><img src="${photos[3]}" alt="穿著白色球衣的睿觀"></button><div><h2>嗨，我是許睿觀</h2><small>Hsu JuiKuan · 2006 年生 · 台北市 · 187 cm</small><p>如果你問朋友怎麼形容我，「很高」大概會先出現。再問我外向還是內向？有時 E、有時 I，兩個都是我。放假我喜歡出門玩，也很喜歡聽團。</p></div></section><div class=tag>想先認識哪一面的我？</div>
+${[[0,'球場上的我','我打攔中，最難忘的是大航盃那一球。','show(2)'],[2,'我和飛行的距離','如果你問我為什麼想飛，我的答案很簡單。','show(5)'],[5,'換下球衣之後','放假愛出門，看看球場以外的我。','talk(3)']].map(([p,a,b,c])=>`<button class=chapter onclick="${c}"><img alt="" src="${photos[p]}"><span><b>${a}</b><small>${b}</small></span>＋</button>`).join('')}<div class=row>${btn('我的求學路','show(1)')+btn('聊聊我','show(6)','pink')+cat}</div>`;break;
 case 1:earn(1);page.innerHTML='<h2>我的求學路</h2><div class=line><b>幼兒園　維多利亞幼兒園</b></div><div class=line><b>國小　蘆洲國小</b></div><div class=line><b>國中　金華國中</b></div><div class=line><b>高中　中正國防幹部預備學校</b><p>這是我走向軍校生活的起點。</p></div><div class=line><b>現在　空軍軍官學校</b><p>就讀航空管理學系，同時是學校排球校隊的一員。</p></div><div class=line><b>下一步</b><p>努力讀書，好好生活，往飛行目標邁進</p></div>'+btn('走進球場','show(2)');break;
-case 2:earn(2);page.innerHTML='<h2>穿上 9 號球褲的我</h2><button style="width:100%;padding:0" onclick="album(0)"><img style="width:100%;max-height:210px;object-fit:cover;border-radius:7px" src="'+photos[0]+'" alt="排球隊肩並肩的背影"><b>打開校隊相簿</b></button><p>手上那顆黃藍色的排球，還有球褲上的 9 號，都是你在相簿裡認出我的線索。在校隊裡，我想和隊友練出默契。兩個人同時跑向一顆球的時候，一聲「我來！」就能讓另一個人放心去補位。</p><div class=line>如果我們是隊友，你會怎麼做？點開看看我的想法。</div>'+[['接球','先喊一聲「我來！」，讓隊友知道誰要接這一球。'],['舉球','看隊友的位置，讓下一個人有更好的進攻機會。'],['失分後','跟隊友互相打氣，把注意力放回下一球。']].map(([t,d])=>'<details class=line><summary>'+t+'</summary>'+d+'</details>').join('')+btn('試試反應力','show(3)','pink');break;
+case 2:earn(2);page.innerHTML='<h2>我是攔中，穿 9 號</h2><button style="width:100%;padding:0" onclick="album(0)"><img style="width:100%;max-height:210px;object-fit:cover;border-radius:7px" src="'+photos[0]+'" alt="排球隊肩並肩的背影"><b>打開校隊相簿</b></button><p>我在空軍軍官學校排球校隊打攔中。看比賽時，試著把視線從球移到網子中間。對手一舉球，攔中就得判斷球會往哪邊走，趕到隊友旁邊一起把網前的空隙封起來。</p><div class=quote><b>最難忘的一球？</b><br>大航盃的那記絕殺球。要從打過的比賽裡挑一個瞬間，我第一個想到的就是那一球。</div><p>身高 187 公分是你一眼就能看到的，跟隊友一起起跳的時機，才是我想練好的默契。</p><div class=line>如果我們是隊友，你會怎麼做？點開看看我的想法。</div>'+[['對方把球舉到邊線','往邊線移動，和隊友併攔，留意兩雙手中間的空隙。'],['換我們進攻','準備跑快攻，讓舉球員多一個選擇。'],['失分後','跟隊友互相打氣，把注意力放回下一球。']].map(([t,d])=>'<details class=line><summary>'+t+'</summary>'+d+'</details>').join('')+btn('試試反應力','show(3)','pink');break;
 case 3:page.innerHTML='<h2>排球反應挑戰</h2><p>10 秒內點中 8 次排球，解鎖反應高手！</p><div id=court style="position:relative;background:linear-gradient(90deg,#ffc887 49%,white 49% 51%,#ffc887 51%);height:180px;border:4px solid #4397b5;display:grid;place-items:center">'+btn('開始接球','play()')+'</div><div id=result></div>';break;
 case 4:quiz();break;
-case 5:page.innerHTML='<h2>我的目標</h2><p>努力讀書，好好生活，往飛行目標邁進</p><p>這是我寫給自己的下一步。在空軍軍官學校，我想把航空管理的專業學好。在球場上，我想成為隊友能放心把球交給的人。兩件事都需要紀律，也都要學會和別人配合。</p><p class=quote>這幾件事裡，有哪些也是你想做到的？勾選的內容只會留在你的裝置上。</p>'+['提升航空管理專業能力','突破排球技術瓶頸','培養自律的生活習慣','成為隊友可以信任的人'].map((t,j)=>'<div class=line><label><input type=checkbox style="width:auto" onchange="count()" '+(localStorage['wish'+j]==='1'?'checked':'')+'> '+t+'</label></div>').join('')+'<progress max=4></progress> <span id=count></span>';count();break;
+case 5:page.innerHTML='<h2>我的目標</h2><h3>為什麼想飛？因為飛行很帥！</h3><p class=quote>努力讀書，好好生活，往飛行目標邁進</p><p>這是我寫給自己的下一步。在空軍軍官學校，我想把航空管理的專業學好。在球場上，我想成為隊友能放心把球交給的人。兩件事都需要紀律，也都要學會和別人配合。</p><p class=quote>這幾件事裡，有哪些也是你想做到的？勾選的內容只會留在你的裝置上。</p>'+['提升航空管理專業能力','突破排球技術瓶頸','培養自律的生活習慣','成為隊友可以信任的人'].map((t,j)=>'<div class=line><label><input type=checkbox style="width:auto" onchange="count()" '+(localStorage['wish'+j]==='1'?'checked':'')+'> '+t+'</label></div>').join('')+'<progress max=4></progress> <span id=count></span>';count();break;
 case 6:interview(0);break;
 case 7:page.innerHTML='<h2>許睿觀 · Hsu JuiKuan</h2><p>如果你也打排球，或剛好跟我喜歡同一團，歡迎來找我聊聊。也可以直接傳一首你最近一直在聽的歌給我！</p><div class=row>'+link('Instagram @juikuan.17','https://www.instagram.com/juikuan.17/')+' '+gh+' '+(data.email?link('寄信給我','mailto:'+data.email):'')+'</div>';break;
 case 8:page.innerHTML='<h2>探索成就 · '+badges.length+' / 6</h2>'+awards.map((a,j)=>'<div class=line>'+(badges.includes(j)?'⭐ ':'☆ ')+a+'</div>').join('')+(badges.length===6?'謝謝你把我的小世界逛了一遍。下次一起去聽現場吧！':'');break;
@@ -81,10 +81,12 @@ page.innerHTML=`<div class=row style="justify-content:space-between;margin-botto
 let img=$('.photo'),start;img.ontouchstart=e=>start=e.touches[0].clientX;img.ontouchend=e=>{let d=start-e.changedTouches[0].clientX;if(Math.abs(d)>45)album(selected+Math.sign(d))}}
 document.addEventListener('keydown',e=>{if(current===11&&!win.hidden&&['ArrowLeft','ArrowRight'].includes(e.key))album(selected+(e.key==='ArrowLeft'?-1:1))});
 const chats=[
-['飛行','Beyond the Sky 對我來說是什麼？','我想飛。現在，我還在空軍軍官學校讀航空管理。把目標寫在網站首頁，也是給自己一個提醒。每天能做的事很實際，就是我在求學路最後寫的那句話：「努力讀書，好好生活，往飛行目標邁進」。','看我的求學路',1],
+['飛行','Beyond the Sky 對我來說是什麼？','「因為飛行很帥。」這就是我想飛的理由。現在我還在空軍軍官學校讀航空管理，從中正預校一路走到這裡，下一步我想這樣走：努力讀書，好好生活，往飛行目標邁進。','看我的求學路',1],
 ['排球','打球時，我最想成為怎樣的隊友？','我希望當那個讓隊友放心的人。想像上一球沒接好，下一球馬上就來了。這時候我想做的是和隊友互相打氣，確認誰負責哪個位置，再一起把下一球接起來。','看看球隊',2],
 ['音樂','如果從音樂開始認識我呢？','可以先從落日飛車、美秀集團、康士坦的變化球開始。這三團都在我的喜愛名單裡。如果你也有在聽，告訴我你是從哪一首歌開始喜歡他們的。','打開我的音樂',12],
-['日常','哪幾張照片最不像球場上的我？','翻到生活相簿最後兩張，一張是亮黃色的安全帽，另一張是把耳朵整個包起來的黑帽子。看完校隊那張認真的合照，再回來看這兩張，反差應該滿大的。','看生活相簿',11],
+['日常','你放假的時候都在做什麼？','我喜歡出門玩。想看我放假的樣子，可以從相簿最後兩張開始。一張戴亮黃色安全帽，另一張試戴包住耳朵的黑帽子。跟穿黑金隊服的樣子放在一起，你覺得反差大嗎？','看生活相簿',11],
+['個性','朋友會怎麼介紹我？','很高！這點應該沒什麼爭議。至於我是 E 人還是 I 人，就要看當下了。有時候我很外向，有時候又比較安靜。換你來猜，光看照片，你覺得我是哪一種？','翻翻我的照片',11],
+['大航盃','如果只能留下一球的回憶？','我會選大航盃的絕殺球。我在球隊打攔中，如果你也打排球，下次見面想聽聽你打哪個位置，還有你最難忘的一球。','看看攔中在做什麼',2],
 ['挑戰','我想在軍校和球場上學會什麼？','我喜歡接受挑戰，也想學會自律和團隊合作。一邊讀航空管理，一邊打校隊，我想在兩個地方都累積經驗。你也有一件想慢慢練好的事嗎？','看看我的目標',5]
 ];
 function talk(i){if(current!==6)show(6);interview(i)}
@@ -95,6 +97,11 @@ function interview(i){
 }
 
 const questions=[
+['我在排球校隊打哪個位置？','攔中','舉球員','自由球員'],
+['我最難忘的是哪一場比賽的絕殺球？','大航盃','系際盃','迎新盃'],
+['朋友怎麼形容我的個性？','有時 E、有時 I','隨時都很外向','永遠都很安靜'],
+['放假時，我喜歡做什麼？','出門玩','整天待在家','整理書桌'],
+['我給出的飛行理由是什麼？','因為飛行很帥','因為喜歡拍雲','因為想環遊世界'],
 ['我最喜歡哪項運動？','排球','籃球','游泳'],
 ['我的身高是多少？','187 公分','183 公分','192 公分'],
 ['我目前就讀哪個學系？','航空管理學系','航空太空工程學系','航空電子工程學系'],
@@ -126,7 +133,7 @@ function renderQuiz(){
  if(step===total){
   const full=total===questions.length,perfect=!missed.length;
   if(full&&perfect)earn(3);
-  page.innerHTML=`<div class=tag>${full?'默契測驗':'錯題練習'}</div><h2>${Math.round(n*100/total)} 分 · ${perfect?(full?'默契滿分！':'錯題全答對了！'):n/total>=.6?'我們很合拍！':'再多認識我一點吧'}</h2><p>答對 ${n} / ${total} 題</p><div class=row>${perfect?'':btn('重練錯題','quiz(missed)','pink')}${btn('再玩 15 題','show(4)')}</div>${missed.length?'<h3>錯題回顧</h3>'+missed.map(q=>'<div class=line>'+q[0]+'<br><b>'+q[1]+'</b></div>').join(''):''}`;
+  page.innerHTML=`<div class=tag>${full?'默契測驗':'錯題練習'}</div><h2>${Math.round(n*100/total)} 分 · ${perfect?(full?'默契滿分！':'錯題全答對了！'):n/total>=.6?'我們很合拍！':'再多認識我一點吧'}</h2><p>答對 ${n} / ${total} 題</p><div class=row>${perfect?'':btn('重練錯題','quiz(missed)','pink')}${btn('再玩 '+questions.length+' 題','show(4)')}</div>${missed.length?'<h3>錯題回顧</h3>'+missed.map(q=>'<div class=line>'+q[0]+'<br><b>'+q[1]+'</b></div>').join(''):''}`;
   return
  }
  const q=round[step];
