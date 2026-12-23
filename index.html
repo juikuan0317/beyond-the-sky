@@ -49,13 +49,51 @@ const awards=['初次見面','學習探索家','球隊夥伴','默契滿分','�
 function earn(i){if(!badges.includes(i)){badges.push(i);localStorage.badges=JSON.stringify(badges);if(i)note('★ 解鎖成就 · '+awards[i])}$('#score').textContent='★ '+badges.length+' / 6'}
 function tick(){$('time').textContent=new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false})}tick();setInterval(tick,10000);
 const btn=(t,a,c='')=>'<button class="btn '+c+'" onclick="'+a+'">'+t+'</button>',link=(t,u)=>'<a target="_blank" rel="noopener" href="'+esc(u)+'">'+t+'</a>';
-function closeApp(){win.hidden=true;$('#task').innerHTML='Beyond the Sky';$('#task').onclick=()=>show(10)}
+let gameTimer=null;
+function stopGame(){
+ if(gameTimer!==null) clearInterval(gameTimer);
+ gameTimer=null;
+}
+function play(){
+ const court=$('#court'),result=$('#result');
+ if(!court||!result)return;
+ stopGame();
+ const end=Date.now()+10000;
+ let hits=0,finished=false;
+ court.innerHTML='<button type="button" aria-label="接球" style="position:absolute;width:54px;height:54px;padding:0;line-height:1;font-size:40px;touch-action:manipulation;user-select:none;background:white;border-radius:50%;box-shadow:0 3px 0 #17375855">🏐</button>';
+ const ball=court.firstElementChild;
+ function move(){
+  const w=Math.max(0,court.clientWidth-ball.offsetWidth),h=Math.max(0,court.clientHeight-ball.offsetHeight);
+  let x,y;
+  for(let i=0;i<10;i++){
+   x=Math.random()*w;y=Math.random()*h;
+   if(!hits||Math.hypot(x-ball.offsetLeft,y-ball.offsetTop)>65)break;
+  }
+  ball.style.left=(100*x/Math.max(1,court.clientWidth))+'%';
+  ball.style.top=(100*y/Math.max(1,court.clientHeight))+'%';
+  ball.style.maxWidth='100%';
+  ball.style.left='min('+ball.style.left+', calc(100% - 54px))';
+ }
+ function tick(){
+  if(finished)return;
+  const seconds=Math.max(0,Math.ceil((end-Date.now())/1000));
+  if(seconds){result.textContent='剩餘 '+seconds+' 秒　成功接球 '+hits+' 次';return}
+  finished=true;stopGame();
+  court.innerHTML=btn('再玩一次','play()','pink');
+  result.textContent='時間到！成功接球 '+hits+' 次。'+(hits>=8?'達成反應高手！':'再接到 '+(8-hits)+' 球就達標了！');
+  if(hits>=8)earn(5);
+ }
+ ball.onclick=()=>{if(finished||Date.now()>=end){tick();return}hits++;move();tick()};
+ move();tick();gameTimer=setInterval(tick,100);
+}
+
+function closeApp(){stopGame();win.hidden=true;$('#task').innerHTML='Beyond the Sky';$('#task').onclick=()=>show(10)}
 function readPart(i){
  const el=$('#part'+i);
  if(page.scrollHeight>page.clientHeight+1)page.scrollTop+=el.getBoundingClientRect().top-page.getBoundingClientRect().top-60;
  else window.scrollBy(0,el.getBoundingClientRect().top-103);
 }
-function show(i){if(typeof window!=='undefined'&&innerWidth<=760)window.scrollTo(0,0);current=i;$('#github').hidden=!data.gh;$('#github').style.display=data.gh?'inline-block':'none';$('#github').href='https://github.com/'+encodeURIComponent(data.gh);win.style.top='';win.style.left='';win.hidden=false;$('.bar b').textContent='✦ '+names[i];$('#task').innerHTML=(icons[i]?svg(i):'▣ ')+names[i];$('#task').onclick=()=>win.hidden=!win.hidden;page.scrollTop=0;
+function show(i){stopGame();if(typeof window!=='undefined'&&innerWidth<=760)window.scrollTo(0,0);current=i;$('#github').hidden=!data.gh;$('#github').style.display=data.gh?'inline-block':'none';$('#github').href='https://github.com/'+encodeURIComponent(data.gh);win.style.top='';win.style.left='';win.hidden=false;$('.bar b').textContent='✦ '+names[i];$('#task').innerHTML=(icons[i]?svg(i):'▣ ')+names[i];$('#task').onclick=()=>win.hidden=!win.hidden;page.scrollTop=0;
 let gh=data.gh?link('GitHub','https://github.com/'+encodeURIComponent(data.gh)):btn('設定 GitHub','show(9)');
 switch(i){
 case 13:page.innerHTML=`<div class="memoir course">
@@ -109,7 +147,7 @@ ${btn('聽聽我喜歡的樂團','show(12)')}</section>
 <div class=row>${btn('一起打球','talk(5)')+btn('交換歌單','talk(2)')+btn('聊聊個性','talk(4)')+btn('聯絡我','show(7)','pink')+cat}</div>`;break;
 case 1:earn(1);page.innerHTML='<h2>我的求學路</h2><p>'+btn('AI 工具實作應用｜學期心得','show(13)','pink')+'</p><div class=line><b>幼兒園　維多利亞幼兒園</b></div><div class=line><b>國小　蘆洲國小</b></div><div class=line><b>國中　金華國中</b></div><div class=line><b>高中　中正國防幹部預備學校</b><p>這是我走向軍校生活的起點。</p></div><div class=line><b>現在　空軍軍官學校</b><p>就讀航空管理學系，同時是學校排球校隊的一員。</p></div><div class=line><b>下一步</b><p>努力讀書，好好生活，往飛行目標邁進</p></div>'+btn('走進球場','show(2)');break;
 case 2:earn(2);page.innerHTML='<h2>我是攔中，穿 9 號</h2><button style="width:100%;padding:0" onclick="album(0)"><img style="width:100%;max-height:210px;object-fit:cover;border-radius:7px" src="'+photos[0]+'" alt="排球隊肩並肩的背影"><b>打開校隊相簿</b></button><p>我在空軍軍官學校排球校隊打攔中。看比賽時，試著把視線從球移到網子中間。對手一舉球，攔中就得判斷球會往哪邊走，趕到隊友旁邊一起把網前的空隙封起來。</p><div class=quote><b>最難忘的一球？</b><br>大航盃的那記絕殺球。要從打過的比賽裡挑一個瞬間，我第一個想到的就是那一球。</div><p>身高 187 公分是你一眼就能看到的，跟隊友一起起跳的時機，才是我想練好的默契。</p><div class=line>如果我們是隊友，你會怎麼做？點開看看我的想法。</div>'+[['對方把球舉到邊線','往邊線移動，和隊友併攔，留意兩雙手中間的空隙。'],['換我們進攻','準備跑快攻，讓舉球員多一個選擇。'],['失分後','跟隊友互相打氣，把注意力放回下一球。']].map(([t,d])=>'<details class=line><summary>'+t+'</summary>'+d+'</details>').join('')+btn('試試反應力','show(3)','pink');break;
-case 3:page.innerHTML='<h2>排球反應挑戰</h2><p>10 秒內點中 8 次排球，解鎖反應高手！</p><div id=court style="position:relative;background:linear-gradient(90deg,#ffc887 49%,white 49% 51%,#ffc887 51%);height:180px;border:4px solid #4397b5;display:grid;place-items:center">'+btn('開始接球','play()')+'</div><div id=result></div>';break;
+case 3:page.innerHTML='<h2>排球反應挑戰</h2><p>10 秒內點中 8 次排球，解鎖反應高手！</p><div id=court style="position:relative;background:linear-gradient(90deg,#ffc887 49%,white 49% 51%,#ffc887 51%);height:180px;border:4px solid #4397b5;display:grid;place-items:center">'+btn('開始接球','play()')+'</div><div id=result style="margin-top:10px;font-weight:bold"></div>';break;
 case 4:quiz();break;
 case 5:page.innerHTML=`<h2>我的目標</h2><p class=quote>努力讀書，好好生活，往飛行目標邁進</p>
 <h3>未來想挑戰的四件事</h3><p>放假我喜歡出門玩。下次換個場地，從排球場走到雪地、海邊和山上。你也想試試哪幾項？</p>
