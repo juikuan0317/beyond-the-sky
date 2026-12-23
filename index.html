@@ -50,7 +50,7 @@ case 0:page.innerHTML='<h2>許睿觀 · Hsu JuiKuan</h2><p>'+esc(data.bio)+'</p>
 case 1:earn(1);page.innerHTML='<h2>我的求學路</h2><div class=line><b>幼兒園　維多利亞幼兒園</b></div><div class=line><b>國小　蘆洲國小</b></div><div class=line><b>國中　金華國中</b></div><div class=line><b>高中　中正國防幹部預備學校</b><p>這是我走向軍校生活的起點。</p></div><div class=line><b>現在　空軍軍官學校</b><p>就讀航空管理學系，同時是學校排球校隊的一員。</p></div><div class=line><b>下一步</b><p>努力讀書，好好生活，往飛行目標邁進</p></div>'+btn('走進球場','show(2)');break;
 case 2:earn(2);page.innerHTML='<h2>我的第二間教室，排球場</h2><button style="width:100%;padding:0" onclick="album(0)"><img style="width:100%;max-height:210px;object-fit:cover;border-radius:7px" src="'+photos[0]+'" alt="排球隊肩並肩的背影"><b>打開校隊相簿</b></button><p>身高 187 公分的我，最喜歡的運動是排球。加入校隊後，我想練好的除了球技，還有和隊友一起面對挑戰的能力。</p><div class=line>想像一場比賽，點開每一球。</div>'+[['接球','先喊一聲「我來！」，讓隊友知道誰要接這一球。'],['舉球','看隊友的位置，讓下一個人有更好的進攻機會。'],['失分後','跟隊友互相打氣，把注意力放回下一球。']].map(([t,d])=>'<details class=line><summary>'+t+'</summary>'+d+'</details>').join('')+btn('試試反應力','show(3)','pink');break;
 case 3:page.innerHTML='<h2>排球反應挑戰</h2><p>10 秒內點中 8 次排球，解鎖反應高手！</p><div id=court style="position:relative;background:linear-gradient(90deg,#ffc887 49%,white 49% 51%,#ffc887 51%);height:180px;border:4px solid #4397b5;display:grid;place-items:center">'+btn('開始接球','play()')+'</div><div id=result></div>';break;
-case 4:quiz(0,0);break;
+case 4:quiz();break;
 case 5:page.innerHTML='<h2>我的目標</h2><p>你也想一起挑戰哪些目標？勾選後會記在你的裝置上。</p>'+['提升航空管理專業能力','突破排球技術瓶頸','培養自律的生活習慣','成為隊友可以信任的人'].map((t,j)=>'<div class=line><label><input type=checkbox style="width:auto" onchange="count()" '+(localStorage['wish'+j]==='1'?'checked':'')+'> '+t+'</label></div>').join('')+'<progress max=4></progress> <span id=count></span>';count();break;
 case 6:page.innerHTML='<h2>快速認識我</h2><p id=fact></p>'+btn('再抽一張','fact()','pink');fact();break;
 case 7:page.innerHTML='<h2>許睿觀 · Hsu JuiKuan</h2><p>'+esc(data.name)+'</p><div class=row>'+link('Instagram @juikuan.17','https://www.instagram.com/juikuan.17/')+' '+gh+' '+(data.email?link('寄信給我','mailto:'+data.email):'')+'</div>';break;
@@ -70,9 +70,49 @@ let img=$('.photo'),start;img.ontouchstart=e=>start=e.touches[0].clientX;img.ont
 document.addEventListener('keydown',e=>{if(current===11&&!win.hidden&&['ArrowLeft','ArrowRight'].includes(e.key))album(selected+(e.key==='ArrowLeft'?-1:1))});
 let prev=-1;function fact(){let i;do{i=Math.floor(Math.random()*4)}while(i===prev);prev=i;$('#fact').textContent=['我的身高？ 187 公分。','最喜歡的運動？ 排球，也是我在學校參加的校隊。','目前念什麼？ 航空管理學系。','最希望培養的能力？ 自律與團隊合作。'][i]}
 function play(){let court=$('#court'),n=0,end=Date.now()+10000;court.innerHTML='<button aria-label="接球" style="position:absolute;font-size:36px;line-height:1;width:54px;height:54px;padding:0">🏐</button>';let ball=court.firstChild;function move(){ball.style.left=Math.random()*(court.clientWidth-54)+'px';ball.style.top=Math.random()*(court.clientHeight-54)+'px'}move();ball.onclick=()=>{if(Date.now()<end){n++;move()}};let id=setInterval(()=>{if(!court.isConnected){clearInterval(id);return}let t=Math.max(0,Math.ceil((end-Date.now())/1000));$('#result').textContent='剩餘 '+t+' 秒　成功接球 '+n+' 次';if(!t){clearInterval(id);court.innerHTML=btn('再玩一次','play()');if(n>=8)earn(5)}},100)}
-const questions=[['我最喜歡哪項運動？','籃球','排球','游泳',1],['我的身高是？','187 cm','183 cm','192 cm',0],['目前就讀的科系？','資訊工程','應用外語','航空管理',2],['我來自哪裡？','台北市','高雄市','新竹市',0],['我畢業於哪所學校？','建國中學','中正國防幹部預備學校','師大附中',1]];
-function quiz(i,n){if(i===5){if(n===5)earn(3);page.innerHTML='<h2>'+n*20+' 分 · '+(n===5?'默契滿分！':n>2?'我們很合拍！':'再多認識我一點吧')+'</h2>'+btn('再玩一次','show(4)');return}let q=questions[i];page.innerHTML='<small>默契測驗 '+(i+1)+' / 5</small><h2>'+q[0]+'</h2><div class=row>'+q.slice(1,4).map((t,j)=>btn(t,'answer('+[i,n,j]+')')).join('')+'</div>'}
-function answer(i,n,j){let q=questions[i],ok=q[4]===j;page.innerHTML='<h2>'+(ok?'答對了！':'答案是「'+q[1+q[4]]+'」')+'</h2>'+btn(i===4?'看結果':'下一題','quiz('+(i+1)+','+(n+ok)+')','pink')}
+const questions=[
+['我最喜歡哪項運動？','排球','籃球','游泳'],
+['我的身高是多少？','187 公分','183 公分','192 公分'],
+['我目前就讀哪個學系？','航空管理學系','航空太空工程學系','航空電子工程學系'],
+['我來自哪座城市？','台北市','高雄市','新竹市'],
+['高中時，我在哪一所學校就讀？','中正國防幹部預備學校','建國中學','師大附中'],
+['我的求學路從哪間幼兒園開始？','維多利亞幼兒園','愛麗絲幼兒園','小天使幼兒園'],
+['我念的是哪一所國小？','蘆洲國小','三重國小','仁愛國小'],
+['上高中前，我在哪所國中念書？','金華國中','大安國中','中正國中'],
+['我現在就讀哪所軍校？','空軍軍官學校','陸軍軍官學校','海軍軍官學校'],
+['我在「下一步」寫下了什麼目標？','往飛行目標邁進','成為職業球員','組一支樂團'],
+['哪一組樂團都在「我的音樂」裡？','落日飛車、美秀集團','告五人、美秀集團','落日飛車、草東沒有派對'],
+['我喜歡的樂團「康士坦的＿＿」要填什麼？','變化球','直球','曲球'],
+['球場個人照裡，我的球褲上是幾號？','9 號','6 號','12 號'],
+['校隊合照裡，我們穿的隊服是哪種配色？','黑金','藍白','紅黑'],
+['日常相簿裡，我戴的安全帽是什麼顏色？','黃色','白色','藍色']
+];
+function shuffled(items){
+ const a=items.slice();
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a
+}
+let round=[],missed=[],step=0;
+function quiz(items=questions){
+ round=shuffled(items);missed=[];step=0;renderQuiz()
+}
+function renderQuiz(){
+ page.scrollTop=0;
+ const total=round.length,n=step-missed.length;
+ if(step===total){
+  const full=total===questions.length,perfect=!missed.length;
+  if(full&&perfect)earn(3);
+  page.innerHTML=`<div class=tag>${full?'默契測驗':'錯題練習'}</div><h2>${Math.round(n*100/total)} 分 · ${perfect?(full?'默契滿分！':'錯題全答對了！'):n/total>=.6?'我們很合拍！':'再多認識我一點吧'}</h2><p>答對 ${n} / ${total} 題</p><div class=row>${perfect?'':btn('重練錯題','quiz(missed)','pink')}${btn('再玩 15 題','show(4)')}</div>${missed.length?'<h3>錯題回顧</h3>'+missed.map(q=>'<div class=line>'+q[0]+'<br><b>'+q[1]+'</b></div>').join(''):''}`;
+  return
+ }
+ const q=round[step];
+ page.innerHTML=`<div class=row><b>${total===questions.length?'默契測驗':'錯題練習'}　${step+1} / ${total}</b><small class=push>已答對 ${n} 題</small></div><progress style="width:100%;accent-color:#2465a9" max="${total}" value="${step}"></progress><h2>${q[0]}</h2><div style="display:grid;gap:12px">${shuffled([1,2,3]).map(k=>btn(q[k],'answer('+k+')')).join('')}</div>`
+}
+function answer(k){
+ const q=round[step++],ok=k===1;
+ if(!ok)missed.push(q);
+ page.innerHTML=`<small>已完成 ${step} / ${round.length} 題</small><h2>${ok?'答對了！':'差一點！'}</h2><p>${q[0]}<br>${ok?'':'你的答案是「'+q[k]+'」<br>'}<b>正確答案是「${q[1]}」</b></p>${btn(step===round.length?'看結果':'下一題','renderQuiz()','pink')}`
+}
 $('.bar').onpointerdown=e=>{if(innerWidth<=760||e.target.closest('button')||win.classList.contains('big'))return;let b=win.getBoundingClientRect(),x=e.clientX,y=e.clientY;document.onpointermove=m=>{win.style.left=Math.max(b.width/2,Math.min(innerWidth-b.width/2,b.left+b.width/2+m.clientX-x))+'px';win.style.top=Math.max(48+b.height/2,Math.min(innerHeight-56-b.height/2,b.top+b.height/2+m.clientY-y))+'px'};document.onpointerup=()=>document.onpointermove=null};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeApp()});earn(0);show(10);
 </script></html>
