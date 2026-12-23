@@ -48,7 +48,7 @@ case 3:page.innerHTML='<h2>排球反應挑戰</h2><p>10 秒內點中 8 次排球
 case 4:quiz(0,0);break;
 case 5:page.innerHTML='<h2>我的目標</h2><p>你也想一起挑戰哪些目標？勾選後會記在你的裝置上。</p>'+['提升航空管理專業能力','突破排球技術瓶頸','培養自律的生活習慣','成為隊友可以信任的人'].map((t,j)=>'<div class=line><label><input type=checkbox style="width:auto" onchange="count()" '+(localStorage['wish'+j]==='1'?'checked':'')+'> '+t+'</label></div>').join('')+'<progress max=4></progress> <span id=count></span>';count();break;
 case 6:page.innerHTML='<h2>快速認識我</h2><p id=fact></p>'+btn('再抽一張','fact()','pink');fact();break;
-case 7:page.innerHTML='<h2>來找我吧！</h2><p>'+esc(data.name)+'</p>'+gh+' '+(data.email?link('寄信給我','mailto:'+data.email):'');break;
+case 7:page.innerHTML='<h2>來找我吧！</h2><p>'+esc(data.name)+'</p><div class=row>'+link('Instagram @juikuan.17','https://www.instagram.com/juikuan.17/')+' '+gh+' '+(data.email?link('寄信給我','mailto:'+data.email):'')+'</div>';break;
 case 8:page.innerHTML='<h2>探索成就 · '+badges.length+' / 6</h2>'+awards.map((a,j)=>'<div class=line>'+(badges.includes(j)?'⭐ ':'☆ ')+a+'</div>').join('')+(badges.length===6?'謝謝你把我的小世界逛了一遍。下次一起去聽現場吧！':'');break;
 case 9:page.innerHTML='<h2>個人設定</h2><form onsubmit="save(event)">'+Object.keys(defaults).map((k,j)=>'<label>'+['暱稱','一句自介','GitHub 帳號（只填使用者名稱）','公開 Email'][j]+'<input name="'+k+'" value="'+esc(data[k])+'" '+['required maxlength=22','required maxlength=150','pattern="[A-Za-z0-9\\-]{1,39}"','type=email'][j]+'></label>').join('')+'<small>修改只存在這台裝置。儲存後可匯出含這四個欄位的網頁。</small><p><button class="btn pink">儲存設定</button> <button class=btn type=button onclick="downloadPage()">匯出網頁</button></p></form>';break}}
 function save(e){e.preventDefault();data=Object.fromEntries(new FormData(e.target));localStorage.myProfile=JSON.stringify(data);note('已儲存在此瀏覽器');show(10)}
